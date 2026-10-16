@@ -14,7 +14,7 @@ import resumePdf from "../../assets/resume/TunAung_Thaung_resume.pdf";
 const TOC_ITEMS = [
   { id: "resume-education", label: "Education" },
   { id: "resume-experience", label: "Experience" },
-  { id: "resume-skills", label: "Skills" },
+  { id: "resume-skills", label: "Technical Skills" },
 ];
 
 export const Resume = () => {
@@ -159,7 +159,7 @@ export const Resume = () => {
                 className="color_sec py-4 resume-h3"
                 style={{ fontSize: "2rem" }}
               >
-                Skills
+                Technical Skills
               </h3>
               <div className="resume-skills">
                 {dataresume.skills.map((group) => (

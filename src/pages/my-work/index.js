@@ -2,7 +2,7 @@ import React from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container, Row, Col } from "react-bootstrap";
-import { datafeatured, datapersonal, meta } from "../../content_option";
+import { datafeatured, dataresumeCard, datapersonal, meta } from "../../content_option";
 import useGoogleAnalytics from "../../hooks/useGoogleAnalytics ";
 import { Link } from "react-router-dom";
 import { entryTrail, navState } from "../../utils/navTrail";
@@ -63,6 +63,20 @@ export const MyWork = () => {
         </Row>
 
         <ProjectTiles items={datafeatured} keyPrefix="featured" />
+
+        <Row className="sec_sp">
+          <Col lg="8">
+            <h3
+              className="color_sec py-4 po_section_title"
+              style={{ fontSize: "2rem" }}
+            >
+              Resume
+            </h3>
+            <hr className="t_border my-4 ml-0 text-left" />
+          </Col>
+        </Row>
+
+        <ProjectTiles items={dataresumeCard} keyPrefix="resume" />
 
         <Row className="sec_sp">
           <Col lg="8">

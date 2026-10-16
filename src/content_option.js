@@ -202,6 +202,9 @@ const datapersonal = [
         description: "An android application which provides users with the most recent trending movies and TVseries information like IMDB.",
         link: "https://github.com/toby12352/Eivom",
     },
+];
+
+const dataresumeCard = [
     {
         img:"https://i.ibb.co/ygvbhVM/resume-logo3.png",
         description: "Full résumé — experience, education, skills",
@@ -213,7 +216,7 @@ const dataresume = {
   name: "Tun Aung Thaung",
   title: "Full-Stack Developer",
   summary:
-    "Full-Stack Developer with 3+ years of experience building and shipping responsive web apps with React.js, React Native, Node.js, and TypeScript. Experienced in startup environments, shipping end-to-end products.",
+    "Full-Stack Developer with a proven track record of taking ownership and shipping end-to-end products for local businesses and startups. Experienced in full-stack development, system architecture, API integration, and cloud deployment, with a focus on creating reliable, user-centered software.",
   contact: {
     email: "tobythaung@gmail.com",
     phone: "+1-541-908-2749",
@@ -227,10 +230,10 @@ const dataresume = {
       role: "Lead Full-Stack Engineer",
       dates: "June 2026 – December 2026 (Expected)",
       bullets: [
-        "Two-sided marketplace: Built Reloop and Reloop Partner as separate Expo apps (plus a Next.js marketing site) for surplus food pickup in Vientiane. Solo on engineering for a private beta of about 40 mixed testers; no failed reserve-to-pickup paths reported so far.",
-        "Last-bag oversell: Stopped two customers from claiming the same last surplus bag by reserving stock inside a Postgres transaction (row locks + hold expiry that puts inventory back if payment never finishes).",
-        "Paid only from the server: Running real LAK bank-QR checkouts in sandbox today: customers upload proof, but only a server-side confirm can mark an order paid, the phone app cannot flip the status.",
-        "One login, two apps: Same Supabase account works in both apps, but store tools stay locked behind partner membership and approval (RLS), with separate Google/Apple/email redirect URLs per app.",
+        "Two-sided marketplace: Sole engineer responsible for building Reloop, a surplus-food marketplace, including separate customer and partner Expo Apps and a Next.js marketing site; currently coordinating a public beta with approximately 40 testers (3 vendors and 37 customers).",
+        "Concurrency Inventory Reservation: Implemented PostgreSQL transactions, row-level locking, and expiring reservations to prevent overselling the last available food bag and release inventory when checkout is abandoned.",
+        "Secure Payment Verification: Built a LAK Bank-QR checkout flow with payment-proof uploads and server-side payment confirmation, preventing clients from directly marking orders as paid.",
+        "Authentication and Access Control: Integrated shared Supabase authentication across both apps and enforced partner membership and approval requirements using PostgreSQL Row-Level Security, with separate Google, Apple and Email authentication redirect configurations.",
       ],
     },
     {
@@ -239,10 +242,10 @@ const dataresume = {
       role: "Sole Full-Stack Developer",
       dates: "September 2026 – October 2026",
       bullets: [
-        "Clinic system on LAN: Replaced paper daily reports and a patchwork of tools with an offline Windows app used at three clinic desks, processing about 100–200 OPD and pharmacy bills a day (Go, SQLite, React/Tauri).",
-        "One stock pipeline: Tied OPD, OT case-cart, and pharmacy into one inventory path so a voided bill puts the exact medicine batches back instead of leaving stock and cash out of sync.",
-        "Multi-desk safety: Kept totals and stock correct when desks billed at the same time using transactional pay/issue paths and SQLite WAL, not optimistic UI updates.",
-        "Handoff without cloud: Shipped installers, auto-restart for the API, scheduled backups, EN/Myanmar UI, and receipt printing so the clinic could run without me on site.",
+        "Offline Clinic System: Replaced paper reports and disconnected tools with an offline desktop application used across three clinic desks, handling approximately 100-200 bills daily and hundreds of pharmacy stocks (Go, SQLite, React/Tauri).",
+        "Inventory and Billing: Connected OPD billing, OT case carts, and pharmacy inventory so voided bills restore the correct medicine batches and keep stock records aligned with transactions.",
+        "Transaction Integrity: Used SQLite transactions and WAL mode to maintain consistent billing totals and inventory when multiple desks processed transaction simultaneously.",
+        "Deployment and Reliability: Delivered a self-contained Window installation with API auto-restart, scheduled backups, and receipt printing, allowing hospital staff to operate the system without cloud access or on-site developer support.",
       ],
     },
     {
@@ -252,8 +255,8 @@ const dataresume = {
       dates: "June 2024 – July 2026",
       bullets: [
         "Event Management System: Led development and maintenance of the EECS event system for 39 university events and 2,100+ student participants, including career fairs, graduation ceremonies, and technical workshops.",
-        "Applications and Integrations: Built event registration portals, CRM integrations, and internal job and résumé systems. These efforts contributed to a 14% increase in student engagement, while webinar production grew from 28 to 41 events year over year.",
-        "Reporting and Analytics: Built dashboards for registration tracking and web analytics, with filtering and CSV/PDF exports to help departments monitor events and review results.",
+        "Applications and Integrations: Built event registration portals, CRM integrations, and internal job and résumé systems, contributing to a 14% increase in student engagement, while webinar production grew from 28 to 41 events year over year.",
+        "Reporting and Analytics: Developed dashboards with filtering and CSV/PDF exports, enabling department staff and participating companies to track registrations, review web analytics, and assess event performance.",
       ],
     },
     {
@@ -300,7 +303,7 @@ const dataresume = {
   ],
 };
 
-const dataportfolio = [...datafeatured, ...datapersonal];
+const dataportfolio = [...datafeatured, ...dataresumeCard, ...datapersonal];
 
 const contactConfig = {
   YOUR_EMAIL: "tobythaung@gmail.com",
@@ -323,6 +326,7 @@ export {
   dataportfolio,
   datafeatured,
   datapersonal,
+  dataresumeCard,
   dataresume,
   worktimeline,
   skills,
