@@ -17,8 +17,17 @@
     padding: 0.9rem 1rem;
 }
 
-button.btn.ac_btn:hover {
-    color: var(--secondary-color);
+.contact__form .ac_btn {
+  padding: 4px 19px;
+  color: var(--secondary-color);
+  background: transparent;
+  position: relative;
+  border: var(--secondary-color) 2px solid;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 999px;
+  display: inline-block;
+  text-decoration: none;
 }
 
 .loading-bar {

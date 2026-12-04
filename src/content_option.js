@@ -13,13 +13,12 @@ const introdata = {
     title: "I’m Tun Aung (Toby) Thaung",
     animated: {
         zero: "Full-Stack Developer",
-        first: "Front-End Developer",
-        second: "Back-End Developer",
-        third: "Freelancer",
-        // forth: "Web Designer"
+        first: "UI/UX Designer",
+        second: "Front-End Developer",
+        third: "Back-End Developer",
+        forth: "Freelancer",
     },
     description: "You've made it here! 🥂",
-    description2: "I build web and mobile apps that are clear to use and solid under the hood.",
     your_img_url:"https://storage.ko-fi.com/cdn/useruploads/post/0a340988-1a6c-46bf-a17f-96c926d246ae_cloudshoritzonalwm.png",
 };
 

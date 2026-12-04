@@ -158,7 +158,12 @@ export const ContactUs = () => {
               <br />
               <Row>
                 <Col lg="12" className="form-group">
-                  <button className="btn ac_btn" type="submit" style={{fontSize:'1.5rem'}}>
+                  <button
+                    className="btn ac_btn action-btn"
+                    data-tone="blue"
+                    type="submit"
+                    style={{ fontSize: "1.5rem" }}
+                  >
                     {formData.loading ? "Sending..." : "Send"}
                   </button>
                 </Col>

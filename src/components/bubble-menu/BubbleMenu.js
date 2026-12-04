@@ -91,6 +91,11 @@ export default function BubbleMenu({
     onMenuClick?.(false);
   };
 
+  const handleOverlayClick = (event) => {
+    if (event.target.closest(".pill-link")) return;
+    closeMenu();
+  };
+
   useEffect(() => {
     document.body.classList.toggle("ovhidden", isMenuOpen);
     return () => {
@@ -239,6 +244,7 @@ export default function BubbleMenu({
           className="bubble logo-bubble"
           aria-label="Logo"
           style={{ background: menuBg }}
+          onClick={closeMenu}
         >
           <span className="logo-content">
             {typeof logo === "string" ? (
@@ -277,6 +283,7 @@ export default function BubbleMenu({
           ref={overlayRef}
           className={`bubble-menu-items ${useFixedPosition ? "fixed" : "absolute"}`}
           aria-hidden={!isMenuOpen}
+          onClick={handleOverlayClick}
         >
           <ul className="pill-list" role="menu" aria-label="Menu links">
             {menuItems.map((item, idx) => (

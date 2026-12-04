@@ -1,0 +1,51 @@
+---
+description: Catalog of site action buttons, bubble-menu hover tones, and spring press behavior. Apply when the user mentions my buttons, action buttons, button colors, hover colors, or similar.
+alwaysApply: true
+---
+
+# Action buttons
+
+Site CTAs that use the bubble-menu color palette on hover and a micro spring on press.
+
+## Shared API
+
+- Class: `action-btn`
+- Tone: `data-tone="blue|green|amber|red|violet"`
+- Shared styles: [`src/styles/action-buttons.css`](src/styles/action-buttons.css)
+- Palette (same as bubble menu in [`src/header/index.js`](src/header/index.js)):
+  - blue `#3b82f6`
+  - green `#10b981`
+  - amber `#f59e0b`
+  - red `#ef4444`
+  - violet `#8b5cf6`
+  - hover text `#ffffff`
+- Hover: fill tone color, white label
+- Press: spring scale to `0.94` (skipped when `prefers-reduced-motion`)
+- Side-by-side or stacked neighbors must use different tones
+- New buttons of this kind should use `action-btn` + `data-tone`, not a new hover animation
+
+## Inventory
+
+| Label | Location | Tone | Notes |
+| --- | --- | --- | --- |
+| My Work | [`src/pages/home/index.js`](src/pages/home/index.js) | green | Home CTA |
+| About Me | [`src/pages/home/index.js`](src/pages/home/index.js) | red | Home CTA |
+| Font trigger | [`src/components/font-dropdown/FontDropdown.js`](src/components/font-dropdown/FontDropdown.js) | violet | Header font menu |
+| Marcellus | Font dropdown option | blue | |
+| Raleway | Font dropdown option | green | |
+| Pixelated | Font dropdown option | amber | |
+| View | [`src/pages/my-work/index.js`](src/pages/my-work/index.js) | `tones[i % 5]` | Decorative; `action-btn--static`; fills on card hover; no press spring |
+| Read More / Visit Site (primary) | My Work card back | `tones[(i + 1) % 5]` | |
+| Visit Site (secondary) | My Work card back when both links exist | `tones[(i + 2) % 5]` | Must differ from primary |
+| Visit eNotebook | [`src/pages/enb/index.js`](src/pages/enb/index.js) | blue | |
+| For Developers | [`src/pages/enb/index.js`](src/pages/enb/index.js) | violet | |
+| Architecture | [`src/pages/reloop/index.js`](src/pages/reloop/index.js) | amber | |
+| Download PDF | [`src/pages/resume/index.js`](src/pages/resume/index.js) | amber | Matches menu My Resume |
+| Send | [`src/pages/contact/index.js`](src/pages/contact/index.js) | blue | Contact form submit |
+
+## Excluded (still buttons, different interaction)
+
+| Label | Location | Notes |
+| --- | --- | --- |
+| GitHub | [`src/components/socialicons/index.js`](src/components/socialicons/index.js) via [`SlingButton`](src/components/sling-button/SlingButton.js) | Sling launch only; no palette hover or spring press |
+| LinkedIn | same | same |

@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
 import useGoogleAnalytics from "../../hooks/useGoogleAnalytics ";
 import Particles from "../../components/particles/Particles";
+import SplitText from "../../components/split-text/SplitText";
+import { usePreloaderEntered } from "../../components/preloader/PreloaderContext";
 
 const BUBBLE_PARTICLE_COLORS = [
   "#3b82f6",
@@ -15,8 +16,32 @@ const BUBBLE_PARTICLE_COLORS = [
   "#8b5cf6",
 ];
 
+const ROLE_HOLD_MS = 1600;
+
 export const Home = () => {
   useGoogleAnalytics("G-ZVC52HVG8Q");
+  const { entered } = usePreloaderEntered();
+
+  const roles = useMemo(
+    () => [
+      introdata.animated.zero,
+      introdata.animated.first,
+      introdata.animated.second,
+      introdata.animated.third,
+      introdata.animated.forth,
+    ],
+    []
+  );
+
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(() => {
+    try {
+      return !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  });
+  const holdTimerRef = useRef(null);
 
   const [isLight, setIsLight] = useState(() => {
     try {
@@ -40,6 +65,33 @@ export const Home = () => {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!motionQuery) return undefined;
+    const syncMotion = () => setReduceMotion(!!motionQuery.matches);
+    syncMotion();
+    motionQuery.addEventListener?.("change", syncMotion);
+    return () => motionQuery.removeEventListener?.("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current) {
+        window.clearTimeout(holdTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleRoleComplete = useCallback(() => {
+    if (reduceMotion || roles.length < 2) return;
+    if (holdTimerRef.current) {
+      window.clearTimeout(holdTimerRef.current);
+    }
+    holdTimerRef.current = window.setTimeout(() => {
+      setRoleIndex((current) => (current + 1) % roles.length);
+    }, ROLE_HOLD_MS);
+  }, [reduceMotion, roles.length]);
+
   const particleProps = {
     particleColors: BUBBLE_PARTICLE_COLORS,
     particleCount: 500,
@@ -53,6 +105,8 @@ export const Home = () => {
     hoverEffect: "parallax",
     lightMode: isLight,
   };
+
+  const activeRole = roles[roleIndex] || roles[0];
 
   return (
     <HelmetProvider>
@@ -73,54 +127,48 @@ export const Home = () => {
           </div>
           <div className="intro_content">
             <div className="intro mx-auto">
-              <h2 className="mb-1x" style={{ fontSize: "2.5rem" }}>
-                {introdata.title}
-              </h2>
-              <h1 className="fluidz-48 mb-1x" style={{ fontSize: "2rem" }}>
-                <Typewriter
-                  options={{
-                    strings: [
-                      introdata.animated.zero,
-                      introdata.animated.first,
-                      introdata.animated.second,
-                      introdata.animated.third,
-                    ],
-                    autoStart: true,
-                    loop: true,
-                    deleteSpeed: 10,
-                    typeSpeed: 0.1,
-                  }}
-                />
-              </h1>
-              <p className="mb-1x" style={{ fontSize: "1.75rem" }}>
-                {introdata.description}
-              </p>
-              <p className="mb-1x" style={{ fontSize: "1.75rem" }}>
-                {introdata.description2}
-              </p>
-              <div className="intro_btn-action pb-5">
+              <h2 className="intro_title">{introdata.title}</h2>
+              <p className="intro_greeting">{introdata.description}</p>
+              <div className="intro_roles_wrap">
+                {entered ? (
+                  <SplitText
+                    tag="h1"
+                    text={activeRole}
+                    className="intro_roles"
+                    effect="blur"
+                    splitType="chars"
+                    delay={45}
+                    duration={1.15}
+                    staggerFrom="start"
+                    trigger="load"
+                    textAlign="center"
+                    hoverEffect="none"
+                    loop={false}
+                    onLetterAnimationComplete={handleRoleComplete}
+                  />
+                ) : (
+                  <h1 className="intro_roles intro_roles--placeholder" aria-hidden="true">
+                    {roles[0]}
+                  </h1>
+                )}
+              </div>
+              <div className="intro_btn-action">
                 <Link to="/my-work" className="text_2">
                   <div
-                    id="button_h"
-                    className="ac_btn btn"
+                    className="ac_btn btn action-btn"
+                    data-tone="green"
                     style={{ fontSize: "1.5rem" }}
                   >
                     My Work
-                    <div className="ring one"></div>
-                    <div className="ring two"></div>
-                    <div className="ring three"></div>
                   </div>
                 </Link>
                 <Link to="/about">
                   <div
-                    id="button_h"
-                    className="ac_btn btn"
+                    className="ac_btn btn action-btn"
+                    data-tone="red"
                     style={{ fontSize: "1.5rem" }}
                   >
                     About Me
-                    <div className="ring one"></div>
-                    <div className="ring two"></div>
-                    <div className="ring three"></div>
                   </div>
                 </Link>
               </div>

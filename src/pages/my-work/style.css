@@ -86,10 +86,6 @@
   border-color: #18181b;
 }
 
-.work_card_view:hover {
-  box-shadow: 4px 4px 0 #18181b;
-}
-
 .work_card_back {
   position: absolute;
   inset: 0;
@@ -138,13 +134,6 @@
   text-align: center;
   font-size: 1.25rem;
   text-decoration: none;
-  transition: 0.2s ease;
-}
-
-.po_btn:hover {
-  text-decoration: none;
-  color: var(--text-color);
-  box-shadow: 4px 4px 0 var(--text-color);
 }
 
 @media (min-width: 768px) {

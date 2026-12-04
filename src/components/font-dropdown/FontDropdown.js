@@ -6,9 +6,24 @@ const DEFAULT_FONT = "marcellus";
 const ALLOWED = new Set(["vt323", "raleway", "marcellus"]);
 
 const FONT_OPTIONS = [
-  { value: "marcellus", label: "Marcellus", family: "'Marcellus', serif" },
-  { value: "raleway", label: "Raleway", family: "'Raleway', sans-serif" },
-  { value: "vt323", label: "Pixelated", family: "'VT323', monospace" },
+  {
+    value: "marcellus",
+    label: "Marcellus",
+    family: "'Marcellus', serif",
+    tone: "blue",
+  },
+  {
+    value: "raleway",
+    label: "Raleway",
+    family: "'Raleway', sans-serif",
+    tone: "green",
+  },
+  {
+    value: "vt323",
+    label: "Pixelated",
+    family: "'VT323', monospace",
+    tone: "amber",
+  },
 ];
 
 const readSavedFont = () => {
@@ -122,7 +137,8 @@ const FontDropdown = ({ className }) => {
     >
       <button
         type="button"
-        className="font-dropdown__trigger"
+        className="font-dropdown__trigger action-btn"
+        data-tone="violet"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label="Change site font"
@@ -154,7 +170,8 @@ const FontDropdown = ({ className }) => {
                 type="button"
                 role="option"
                 aria-selected={selected}
-                className={`font-dropdown__option${selected ? " is-selected" : ""}`}
+                className={`font-dropdown__option action-btn${selected ? " is-selected" : ""}`}
+                data-tone={option.tone}
                 style={{
                   fontFamily: option.family,
                   transitionDelay: isOpen ? `${index * 30}ms` : "0ms",

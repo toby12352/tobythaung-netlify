@@ -10,6 +10,7 @@ import Headermain from "../header";
 import AnimatedCursor  from "../hooks/AnimatedCursor";
 import { ExternalLinkGuard } from "../components/external-link-guard";
 import { Preloader } from "../components/preloader";
+import { PreloaderProvider } from "../components/preloader/PreloaderContext";
 import "./App.css";
 
 function _ScrollToTop(props) {
@@ -36,22 +37,24 @@ export default function App() {
 
   return (
     <Router basename={process.env.PUBLIC_URL || "/"}>
-      <div className="cursor__dot">
-        <AnimatedCursor
-          innerSize={15}
-          outerSize={15}
-          color="255, 255 ,255"
-          outerAlpha={0.4}
-          innerScale={0.7}
-          outerScale={5}
-        />
-      </div>
-      <Preloader />
-      <ScrollToTop>
-        <Headermain />
-        <AppRoutes />
-      </ScrollToTop>
-      <ExternalLinkGuard />
+      <PreloaderProvider>
+        <div className="cursor__dot">
+          <AnimatedCursor
+            innerSize={15}
+            outerSize={15}
+            color="255, 255 ,255"
+            outerAlpha={0.4}
+            innerScale={0.7}
+            outerScale={5}
+          />
+        </div>
+        <Preloader />
+        <ScrollToTop>
+          <Headermain />
+          <AppRoutes />
+        </ScrollToTop>
+        <ExternalLinkGuard />
+      </PreloaderProvider>
     </Router>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import ParticleText from "../particle-text/ParticleText";
+import { usePreloaderEntered } from "./PreloaderContext";
 import "./style.css";
 
 const GATHER_READY_MS = 1800;
@@ -10,6 +11,7 @@ const MOBILE_FONT = "clamp(3.6rem, 18vw, 6.75rem)";
 const MOBILE_QUERY = "(max-width: 767.98px)";
 
 export const Preloader = () => {
+  const { markEntered } = usePreloaderEntered();
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
   const [ready, setReady] = useState(false);
@@ -95,6 +97,7 @@ export const Preloader = () => {
     if (!exiting) return;
     document.body.style.overflow = "";
     setVisible(false);
+    markEntered();
   };
 
   const handleClick = (event) => {

@@ -1,0 +1,99 @@
+:root {
+  --action-blue: #3b82f6;
+  --action-green: #10b981;
+  --action-amber: #f59e0b;
+  --action-red: #ef4444;
+  --action-violet: #8b5cf6;
+  --action-hover-text: #ffffff;
+}
+
+.action-btn {
+  --action-hover-bg: var(--action-blue);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.action-btn[data-tone="blue"] {
+  --action-hover-bg: var(--action-blue);
+}
+
+.action-btn[data-tone="green"] {
+  --action-hover-bg: var(--action-green);
+}
+
+.action-btn[data-tone="amber"] {
+  --action-hover-bg: var(--action-amber);
+}
+
+.action-btn[data-tone="red"] {
+  --action-hover-bg: var(--action-red);
+}
+
+.action-btn[data-tone="violet"] {
+  --action-hover-bg: var(--action-violet);
+}
+
+.btn.action-btn:hover,
+.action-btn:hover,
+.btn.action-btn:focus-visible,
+.action-btn:focus-visible {
+  background-color: var(--action-hover-bg);
+  background-image: none;
+  color: var(--action-hover-text);
+  border-color: var(--action-hover-bg);
+  outline: none;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.btn.action-btn:active,
+.action-btn:active {
+  transform: scale(0.94);
+  background-color: var(--action-hover-bg);
+  background-image: none;
+  color: var(--action-hover-text);
+  border-color: var(--action-hover-bg);
+}
+
+/* Decorative View chip: fill on card hover, no press spring */
+.action-btn.action-btn--static {
+  pointer-events: none;
+}
+
+.action-btn.action-btn--static:active {
+  transform: none;
+}
+
+.work_card_wrap:hover .action-btn.action-btn--static,
+.work_card_wrap:focus-within .action-btn.action-btn--static {
+  background: var(--action-hover-bg);
+  color: var(--action-hover-text);
+  border-color: var(--action-hover-bg);
+}
+
+/* Font dropdown options already animate translateX; combine with press scale */
+.font-dropdown__option.action-btn:active {
+  transform: translateX(0) scale(0.94);
+}
+
+.font-dropdown__panel.is-open .font-dropdown__option.action-btn:active {
+  transform: translateX(0) scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-btn {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .action-btn:active,
+  .font-dropdown__option.action-btn:active,
+  .font-dropdown__panel.is-open .font-dropdown__option.action-btn:active {
+    transform: none;
+  }
+}

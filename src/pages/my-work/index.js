@@ -9,12 +9,16 @@ import { entryTrail, navState } from "../../utils/navTrail";
 import TiltedCard, { TiltedCardLayer } from "../../components/tilted-card/TiltedCard";
 
 const MY_WORK_STATE = navState(entryTrail("my-work"));
+const ACTION_TONES = ["blue", "green", "amber", "red", "violet"];
 
 const WorkCards = ({ items, keyPrefix, landscape = false }) => (
   <div className="work_cards">
     {items.map((data, i) => {
       const label = data.title || data.description || "Work card";
       const height = landscape ? "200px" : "280px";
+      const viewTone = ACTION_TONES[i % ACTION_TONES.length];
+      const primaryTone = ACTION_TONES[(i + 1) % ACTION_TONES.length];
+      const secondaryTone = ACTION_TONES[(i + 2) % ACTION_TONES.length];
       return (
         <div
           key={`${keyPrefix}-${i}`}
@@ -44,7 +48,8 @@ const WorkCards = ({ items, keyPrefix, landscape = false }) => (
                     <Link
                       to={data.link}
                       state={MY_WORK_STATE}
-                      className="po_btn"
+                      className="po_btn action-btn"
+                      data-tone={primaryTone}
                       data-no-flip=""
                     >
                       {data.linkLabel || "Read More"}
@@ -55,7 +60,8 @@ const WorkCards = ({ items, keyPrefix, landscape = false }) => (
                         target="_blank"
                         rel="noopener noreferrer"
                         href={data.link}
-                        className="po_btn"
+                        className="po_btn action-btn"
+                        data-tone={primaryTone}
                         data-no-flip=""
                       >
                         {data.linkLabel || "Visit Site"}
@@ -67,7 +73,8 @@ const WorkCards = ({ items, keyPrefix, landscape = false }) => (
                       target="_blank"
                       rel="noopener noreferrer"
                       href={data.website}
-                      className="po_btn"
+                      className="po_btn action-btn"
+                      data-tone={secondaryTone}
                       data-no-flip=""
                     >
                       {data.websiteLabel || "Visit Site"}
@@ -80,7 +87,11 @@ const WorkCards = ({ items, keyPrefix, landscape = false }) => (
             <TiltedCardLayer depth={28}>
               <div className="work_card_front">
                 <h3 className="work_card_title">{data.title || label}</h3>
-                <span className="po_btn work_card_view" aria-hidden="true">
+                <span
+                  className="po_btn work_card_view action-btn action-btn--static"
+                  data-tone={viewTone}
+                  aria-hidden="true"
+                >
                   View
                 </span>
               </div>
