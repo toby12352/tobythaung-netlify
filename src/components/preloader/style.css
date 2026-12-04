@@ -1,0 +1,59 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000000001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  color: var(--text-color);
+  opacity: 1;
+  transition: opacity 0.9s ease;
+  outline: none;
+}
+
+.preloader--exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.preloader__stage .particle-text {
+  min-height: 100%;
+  cursor: pointer;
+}
+
+.preloader__hint {
+  position: absolute;
+  bottom: max(2rem, env(safe-area-inset-bottom, 0px) + 1.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: Marcellus, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.preloader__hint--ready {
+  opacity: 0.85;
+}
+
+.preloader--exit .preloader__hint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    transition: opacity 0.35s ease;
+  }
+}

@@ -1,5 +1,6 @@
 import reloopThumb from "./assets/reloop/Reloop Logo.png";
 import enbThumb from "./assets/eNb/eNotebook Logo.png";
+import muditaThumb from "./assets/mudita/logo.png";
 
 const logotext = "TAT";
 const meta = {
@@ -149,19 +150,38 @@ const tools = [
 
 const datafeatured = [
     {
+        title: "Mudita Hospital",
+        img: muditaThumb,
+        description:
+          "Mudita Hospital: offline LAN clinic software (billing, stock, inpatient, permissions)",
+        timeline: "Timeline: September 2026 – October 2026",
+        link: "/mudita",
+        linkLabel: "Read More",
+        imageFit: "contain",
+        bg: "#F4F3EE",
+    },
+    {
+        title: "Reloop",
         img: reloopThumb,
         description:
           "ReLoop: marketplace case study (Vientiane launch, Supabase, pickup-first)",
         timeline: "Timeline: Ongoing Project",
         link: "/reloop",
+        linkLabel: "Read More",
+        website: "https://reloop.lbylimited.com/",
+        websiteLabel: "Visit Site",
         bg: "#F4F3EE",
     },
     {
+        title: "eNotebook",
         img: enbThumb,
         description:
           "eNotebook: AI learning notebook overview (STEM study strategies, tutor, artifacts)",
         timeline: "Timeline: August 2023 - June 2026",
         link: "/enb",
+        linkLabel: "Read More",
+        website: "https://enotebook.ai/",
+        websiteLabel: "Visit Site",
         bg: "#F4F3EE",
     },
 ];
@@ -173,42 +193,56 @@ const datapersonal = [
     //     link: "https://enotebook.ai/"
     // },
     {
+        title: "Pixel Chatroom",
         img:"https://i.pinimg.com/originals/c7/d5/9d/c7d59ddc9346ba8d41f83de6718f7d57.gif",
         description: "A pixel theme chatroom using websocket and socket.io",
-        link: "https://github.com/toby12352/Pixel-Chatroom"
+        link: "https://github.com/toby12352/Pixel-Chatroom",
+        linkLabel: "Visit Site",
     },
     {
+        title: "Sky Island",
         img:"https://art.ngfiles.com/images/2655000/2655047_urutaudevstudios_airplane-animation-pixel-art-game.gif?f1659140280",
         description: "3D Interactable Sky Island",
-        link: "https://verdant-cupcake-e6a27a.netlify.app/"
+        link: "https://verdant-cupcake-e6a27a.netlify.app/",
+        linkLabel: "Visit Site",
     },
     {
+        title: "Nike Landing",
         img:"https://art.pixilart.com/170f54c4f7fa6cb.gif",
         description:"Nike landing page website's recreation (Frontend only)",
-        link:"https://gorgeous-mermaid-314b25.netlify.app/"
+        link:"https://gorgeous-mermaid-314b25.netlify.app/",
+        linkLabel: "Visit Site",
     },
     {
+        title: "OpenWeather",
         img:"https://media.istockphoto.com/id/1015350564/vector/pixel-art-vector-weather-application-icons-set.jpg?s=612x612&w=0&k=20&c=OVdCKUnMuuaD9OuFwU0UO3N5pbClY70s42gOvysdD-I=",
         description: "An android application, designed to deliver daily weather forecasts to users in a day-to-day life.",
         link: "https://github.com/toby12352/OpenWeather",
+        linkLabel: "Visit Site",
     },
     {
+        title: "Tarpaulin API",
         img:"https://community.gamedev.tv/uploads/db2322/original/3X/0/a/0a86cbc5e12df24cb8c1ae277c4332a2d2a95ad4.png",
         description: "A lightweight course management API, designed for education industry's use and powered with enhanced database security and scalability. Similar to Canvas.",
         link: "https://github.com/toby12352/Tarpaulin-Restful-API",
+        linkLabel: "Visit Site",
     },
     {
+        title: "Eivom",
         img:"https://img.freepik.com/premium-vector/take-board-with-pixel-art-style_475147-252.jpg",
         description: "An android application which provides users with the most recent trending movies and TVseries information like IMDB.",
         link: "https://github.com/toby12352/Eivom",
+        linkLabel: "Visit Site",
     },
 ];
 
 const dataresumeCard = [
     {
+        title: "Resume",
         img:"https://i.ibb.co/ygvbhVM/resume-logo3.png",
         description: "Full résumé — experience, education, skills",
-        link: "/resume"
+        link: "/resume",
+        linkLabel: "Read More",
     },
 ];
 
@@ -231,7 +265,8 @@ const dataresume = {
       dates: "June 2026 – December 2026 (Expected)",
       bullets: [
         "Two-sided marketplace: Sole engineer responsible for building Reloop, a surplus-food marketplace, including separate customer and partner Expo Apps and a Next.js marketing site; currently coordinating a public beta with approximately 40 testers (3 vendors and 37 customers).",
-        "Concurrency Inventory Reservation: Implemented PostgreSQL transactions, row-level locking, and expiring reservations to prevent overselling the last available food bag and release inventory when checkout is abandoned.",
+        "Business Management System: Implemented a business management system to allow reloop team to analyze business performance and make data-driven decisions and control customer and vendor relationships.",
+        "Concurrency Inventory Reservation: Setup Race conditions and implemented PostgreSQL transactions, row-level locking, and expiring reservations to prevent overselling the last available food bag and release inventory when checkout is abandoned.",
         "Secure Payment Verification: Built a LAK Bank-QR checkout flow with payment-proof uploads and server-side payment confirmation, preventing clients from directly marking orders as paid.",
         "Authentication and Access Control: Integrated shared Supabase authentication across both apps and enforced partner membership and approval requirements using PostgreSQL Row-Level Security, with separate Google, Apple and Email authentication redirect configurations.",
       ],
@@ -239,11 +274,12 @@ const dataresume = {
     {
       company: "Mudita Hospital",
       location: "Yangon, Myanmar",
-      role: "Sole Full-Stack Developer",
+      role: "Contracted Princinpal Software Engineer",
       dates: "September 2026 – October 2026",
       bullets: [
-        "Offline Clinic System: Replaced paper reports and disconnected tools with an offline desktop application used across three clinic desks, handling approximately 100-200 bills daily and hundreds of pharmacy stocks (Go, SQLite, React/Tauri).",
-        "Inventory and Billing: Connected OPD billing, OT case carts, and pharmacy inventory so voided bills restore the correct medicine batches and keep stock records aligned with transactions.",
+        "Offline Clinic System: Replaced paper reports and disconnected tools by building an offline desktop application used across the hospital, handling over hundreds of operation and pharmacy billings daily (Go, SQLite, React/Tauri) which help save 2 hours of finance reporting and communication time each day.",
+        "Inventory and Billing: Connected 6 portals: IPD, OPD, OT, Pharmacy, Lab and Expenses, so income and expenses are aligned with the actual transactions and reflects the pharmacy stocks realtime.",
+        "Patient Personalization: Implemented a patient personalization system to allow patients to view their medical history, doctor note timeline, and prescriptions.",
         "Transaction Integrity: Used SQLite transactions and WAL mode to maintain consistent billing totals and inventory when multiple desks processed transaction simultaneously.",
         "Deployment and Reliability: Delivered a self-contained Window installation with API auto-restart, scheduled backups, and receipt printing, allowing hospital staff to operate the system without cloud access or on-site developer support.",
       ],

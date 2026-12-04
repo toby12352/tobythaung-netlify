@@ -7,6 +7,10 @@
     --text-color-3: rgb(51, 153, 255);
     --overlay-color: rgb(12 12 12 / 63%);
     --app-font: 'VT323', monospace;
+    --sling-well: #27272a;
+    --sling-band: #52525b;
+    --sling-accent: #f5f5f5;
+    --media-radius: 0.75rem;
 }
 
 [data-theme="light"] {
@@ -17,6 +21,9 @@
     --text-color-2: #000;
     --text-color-3: rgb(51, 153, 255);
     --overlay-color: rgb(255 255 255 / 70%);
+    --sling-well: #e4e4e7;
+    --sling-band: #a1a1aa;
+    --sling-accent: #18181b;
 }
 
 [data-font="vt323"] {
@@ -31,17 +38,13 @@
     --app-font: 'Marcellus', serif;
 }
 
-html,
-body {
-    height: 100%;
-}
-
+/* Do not put overflow-x: clip on html/body: browsers compute the other
+   axis to clip as well, which kills vertical scrolling when height is
+   viewport-locked. Horizontal clip lives on .s_c instead. */
 body {
     margin: 0;
-    height: 100%;
-    /* clip avoids creating a scroll container (unlike hidden), so position:sticky works */
-    overflow-x: clip;
-    overflow-y: visible;
+    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: var(--app-font);

@@ -133,7 +133,7 @@ export const ContactUs = () => {
                 <Col lg="6" className="form-group">
                   <input
                     style={{fontSize:'1.5rem'}}
-                    className="form-control rounded-0"
+                    className="form-control"
                     id="email"
                     name="email"
                     placeholder="Email"
@@ -146,7 +146,7 @@ export const ContactUs = () => {
               </Row>
               <textarea
                 style={{fontSize:'1.5rem'}}
-                className="form-control rounded-0"
+                className="form-control"
                 id="message"
                 name="message"
                 placeholder="Message"

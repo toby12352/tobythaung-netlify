@@ -11,8 +11,10 @@ import { ReLoopArchitecture } from "../pages/reloop_architecture";
 import { ReLoopUpdates } from "../pages/reloop_updates";
 import { Enb } from "../pages/enb";
 import { EnbDeveloperPage } from "../pages/enb-developer-page";
+import { Mudita } from "../pages/mudita";
 import { Resume } from "../pages/resume";
 import { Socialicons } from "../components/socialicons";
+import { PageBokeh } from "../components/page-bokeh";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 
 const AnimatedRoutes = withRouter(({ location }) => {
@@ -30,6 +32,7 @@ const AnimatedRoutes = withRouter(({ location }) => {
         return 1;
       case "/reloop":
       case "/enb":
+      case "/mudita":
       case "/resume":
       case "/work-timeline":
         return 2;
@@ -86,6 +89,7 @@ const AnimatedRoutes = withRouter(({ location }) => {
           />
           <Route path="/enb" element={<Enb />} />
           <Route path="/enb-developer-page" element={<EnbDeveloperPage />} />
+          <Route path="/mudita" element={<Mudita />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="*" element={<Home />} />
@@ -98,8 +102,11 @@ const AnimatedRoutes = withRouter(({ location }) => {
 function AppRoutes() {
   return (
     <div className="s_c">
-      <AnimatedRoutes />
-      <Socialicons />
+      <PageBokeh />
+      <div className="s_c__content">
+        <AnimatedRoutes />
+        <Socialicons />
+      </div>
     </div>
   );
 }

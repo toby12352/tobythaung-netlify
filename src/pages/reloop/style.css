@@ -60,7 +60,7 @@
 .reloop2-img {
   width: 100%;
   border: 1px solid var(--secondary-color);
-  border-radius: 0;
+  border-radius: var(--media-radius);
   margin: 18px 0;
 }
 
@@ -75,6 +75,7 @@
 .reloop2-table-wrap {
   width: 100%;
   overflow-x: auto;
+  border-radius: var(--media-radius);
   margin: 12px 0 20px;
 }
 
@@ -113,7 +114,7 @@
   overflow: hidden;
   transition: all 0.6s cubic-bezier(0.55, 0, 0.1, 1);
   cursor: pointer;
-  border-radius: 0;
+  border-radius: 999px;
   margin-right: 20px;
   display: inline-block;
   text-decoration: none;

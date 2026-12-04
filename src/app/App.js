@@ -9,6 +9,7 @@ import AppRoutes from "./routes";
 import Headermain from "../header";
 import AnimatedCursor  from "../hooks/AnimatedCursor";
 import { ExternalLinkGuard } from "../components/external-link-guard";
+import { Preloader } from "../components/preloader";
 import "./App.css";
 
 function _ScrollToTop(props) {
@@ -45,6 +46,7 @@ export default function App() {
           outerScale={5}
         />
       </div>
+      <Preloader />
       <ScrollToTop>
         <Headermain />
         <AppRoutes />

@@ -1,7 +1,20 @@
+/* clip keeps page transitions from spilling sideways without creating a
+   scroll container (sticky TOC still sticks to the viewport). No fixed
+   height so the shell grows with content and vertical overflow scrolls. */
+.s_c {
+    min-height: 100%;
+    overflow-x: clip;
+}
+
 @media only screen and (max-width: 991px) {
     .s_c {
         padding-top: 50px;
     }
+}
+
+.s_c__content {
+    position: relative;
+    z-index: 1;
 }
 
 .page-enter {

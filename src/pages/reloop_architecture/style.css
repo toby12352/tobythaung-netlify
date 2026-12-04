@@ -71,7 +71,7 @@
 .reloop-img {
   width: 100%;
   border: 1px solid var(--secondary-color);
-  border-radius: 0;
+  border-radius: var(--media-radius);
   margin: 18px 0;
 }
 

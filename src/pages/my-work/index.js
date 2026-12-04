@@ -6,38 +6,89 @@ import { datafeatured, dataresumeCard, datapersonal, meta } from "../../content_
 import useGoogleAnalytics from "../../hooks/useGoogleAnalytics ";
 import { Link } from "react-router-dom";
 import { entryTrail, navState } from "../../utils/navTrail";
+import TiltedCard, { TiltedCardLayer } from "../../components/tilted-card/TiltedCard";
 
 const MY_WORK_STATE = navState(entryTrail("my-work"));
 
-const ProjectTiles = ({ items, keyPrefix }) => (
-  <div className="po_list">
-    {items.map((data, i) => (
-      <div key={`${keyPrefix}-${i}`} className="po_row">
+const WorkCards = ({ items, keyPrefix, landscape = false }) => (
+  <div className="work_cards">
+    {items.map((data, i) => {
+      const label = data.title || data.description || "Work card";
+      const height = landscape ? "200px" : "280px";
+      return (
         <div
-          className="po_media"
-          style={data.bg ? { background: data.bg } : undefined}
+          key={`${keyPrefix}-${i}`}
+          className={`work_card_wrap${landscape ? " work_card_wrap--landscape" : ""}${
+            data.imageFit === "contain" ? " work_card_wrap--contain" : ""
+          }`}
         >
-          <img src={data.img} alt="" />
+          <TiltedCard
+            imageSrc={data.img}
+            altText={label}
+            captionText={label}
+            showTooltip={false}
+            containerHeight={height}
+            containerWidth="100%"
+            imageHeight={height}
+            imageWidth="100%"
+            rotateAmplitude={10}
+            scaleOnHover={1.04}
+            glare={0.45}
+            shadow={0.45}
+            introDelay={i * 120}
+            backContent={
+              <div className="work_card_back">
+                <p className="work_card_description">{data.description}</p>
+                <div className="work_card_actions">
+                  {data.link && data.link.startsWith("/") ? (
+                    <Link
+                      to={data.link}
+                      state={MY_WORK_STATE}
+                      className="po_btn"
+                      data-no-flip=""
+                    >
+                      {data.linkLabel || "Read More"}
+                    </Link>
+                  ) : (
+                    data.link && (
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={data.link}
+                        className="po_btn"
+                        data-no-flip=""
+                      >
+                        {data.linkLabel || "Visit Site"}
+                      </a>
+                    )
+                  )}
+                  {data.website && (
+                    <a
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      href={data.website}
+                      className="po_btn"
+                      data-no-flip=""
+                    >
+                      {data.websiteLabel || "Visit Site"}
+                    </a>
+                  )}
+                </div>
+              </div>
+            }
+          >
+            <TiltedCardLayer depth={28}>
+              <div className="work_card_front">
+                <h3 className="work_card_title">{data.title || label}</h3>
+                <span className="po_btn work_card_view" aria-hidden="true">
+                  View
+                </span>
+              </div>
+            </TiltedCardLayer>
+          </TiltedCard>
         </div>
-        <div className="po_details">
-          <p className="po_description">{data.description}</p>
-          {data.link && data.link.startsWith("/") ? (
-            <Link to={data.link} state={MY_WORK_STATE} className="po_btn">
-              view
-            </Link>
-          ) : (
-            <a
-              target="_blank"
-              rel="noopener noreferrer"
-              href={data.link}
-              className="po_btn"
-            >
-              view
-            </a>
-          )}
-        </div>
-      </div>
-    ))}
+      );
+    })}
   </div>
 );
 
@@ -62,7 +113,7 @@ export const MyWork = () => {
           </Col>
         </Row>
 
-        <ProjectTiles items={datafeatured} keyPrefix="featured" />
+        <WorkCards items={datafeatured} keyPrefix="featured" />
 
         <Row className="sec_sp">
           <Col lg="8">
@@ -76,7 +127,7 @@ export const MyWork = () => {
           </Col>
         </Row>
 
-        <ProjectTiles items={dataresumeCard} keyPrefix="resume" />
+        <WorkCards items={dataresumeCard} keyPrefix="resume" landscape />
 
         <Row className="sec_sp">
           <Col lg="8">
@@ -90,7 +141,7 @@ export const MyWork = () => {
           </Col>
         </Row>
 
-        <ProjectTiles items={datapersonal} keyPrefix="personal" />
+        <WorkCards items={datapersonal} keyPrefix="personal" />
       </Container>
     </HelmetProvider>
   );

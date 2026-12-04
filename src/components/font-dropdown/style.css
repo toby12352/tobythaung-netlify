@@ -1,0 +1,147 @@
+.font-dropdown {
+  --bubble-size: 48px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1001;
+}
+
+.font-dropdown__trigger {
+  height: var(--bubble-size);
+  min-height: var(--bubble-size);
+  padding: 0 14px 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: var(--app-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.font-dropdown__label {
+  display: inline-block;
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.font-dropdown__chevron {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.font-dropdown__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.font-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 100%;
+  width: max-content;
+  padding: 0;
+  margin: 0;
+  transform: translateX(-50%) translateY(-6px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.font-dropdown__panel.is-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.font-dropdown__option {
+  height: var(--bubble-size);
+  min-height: var(--bubble-size);
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--secondary-color);
+  color: var(--primary-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.font-dropdown__panel.is-open .font-dropdown__option {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.font-dropdown__option:hover,
+.font-dropdown__option:focus-visible {
+  outline: none;
+  filter: brightness(0.95);
+}
+
+.font-dropdown__option.is-selected {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.12),
+    0 0 0 2px var(--text-color-3);
+}
+
+@media (min-width: 768px) {
+  .font-dropdown {
+    --bubble-size: 56px;
+  }
+
+  .font-dropdown__trigger,
+  .font-dropdown__option {
+    font-size: 1.05rem;
+  }
+
+  .font-dropdown__label {
+    max-width: 9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .font-dropdown__trigger {
+    padding: 0 10px 0 12px;
+    font-size: 0.85rem;
+    gap: 4px;
+  }
+
+  .font-dropdown__label {
+    max-width: 5.5rem;
+  }
+
+  .font-dropdown__option {
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+}

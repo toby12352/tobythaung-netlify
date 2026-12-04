@@ -6,7 +6,7 @@
 .enb-img {
   width: 100%;
   border: 1px solid var(--secondary-color);
-  border-radius: 0;
+  border-radius: var(--media-radius);
   margin: 14px 0;
 }
 
@@ -91,7 +91,7 @@
   overflow: hidden;
   transition: all 0.6s cubic-bezier(0.55, 0, 0.1, 1);
   cursor: pointer;
-  border-radius: 0;
+  border-radius: 999px;
   margin-right: 20px;
   display: inline-block;
   text-decoration: none;
