@@ -528,7 +528,13 @@ const TiltedCard = ({
                 top: `-${bleed}px`,
                 left: `-${bleed}px`,
                 width: `calc(100% + ${bleed * 2}px)`,
-                height: `calc(100% + ${bleed * 2}px)`
+                height: `calc(100% + ${bleed * 2}px)`,
+                // Concentric with the face radius so corners match even when
+                // preserve-3d parents ignore overflow clipping on mobile.
+                borderRadius:
+                  typeof radius === 'number'
+                    ? `${radius + bleed}px`
+                    : `calc(${corner} + ${bleed}px)`
               }}
             />
           )}

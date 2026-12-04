@@ -164,7 +164,7 @@ const datafeatured = [
         title: "Reloop",
         img: reloopThumb,
         description:
-          "ReLoop: marketplace case study (Vientiane launch, Supabase, pickup-first)",
+          "Reloop: surplus marketplace for Vientiane — reserved bags, local pickup, Save More. Waste Less.",
         timeline: "Timeline: Ongoing Project",
         link: "/reloop",
         linkLabel: "Read More",

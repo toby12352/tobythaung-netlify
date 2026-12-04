@@ -3,8 +3,17 @@
   color: var(--text-color);
 }
 
-.enb-lab-note {
+.enb-byline {
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-style: italic;
+  opacity: 0.9;
   margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+.enb-byline a {
+  color: var(--text-color);
 }
 
 .sec_sp {
@@ -59,14 +68,71 @@
   color: var(--text-color);
   font-size: 1.5rem;
   padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
-.enb-impact-note {
+.enb-list li {
+  margin-bottom: 0.35rem;
+}
+
+.enb-callout {
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--media-radius);
+  padding: 1rem 1.25rem 0.5rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.enb-callout-title {
+  margin-top: 0;
+}
+
+.enb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--media-radius);
+  border: 1px solid var(--secondary-color);
+  margin: 12px 0 20px;
+}
+
+.enb-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-style: hidden;
   color: var(--text-color);
   font-size: 1.25rem;
-  font-style: italic;
-  opacity: 0.9;
-  margin-bottom: 1rem;
+}
+
+.enb-table th,
+.enb-table td {
+  border: 1px solid var(--secondary-color);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.enb-table th {
+  font-weight: 600;
+}
+
+.enb-closing {
+  border-left: 4px solid var(--secondary-color);
+  padding: 0.35rem 0 0.35rem 1.15rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.enb-closing p {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.enb-closing p:last-child {
+  margin-bottom: 0;
+}
+
+.enb-closing a {
+  color: var(--text-color);
 }
 
 .enb-btn-row {
@@ -143,4 +209,3 @@
 #button_h:hover {
   color: var(--primary-color);
 }
-

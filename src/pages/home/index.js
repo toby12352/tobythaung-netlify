@@ -42,7 +42,7 @@ export const Home = () => {
 
   const particleProps = {
     particleColors: BUBBLE_PARTICLE_COLORS,
-    particleCount: 1140,
+    particleCount: 500,
     particleSpread: 9.5,
     speed: 0.28,
     particleBaseSize: 175,

@@ -193,3 +193,15 @@ section {
         padding-top: 100px;
     }
 }
+
+@media (max-width:767.98px) {
+    .intro_particles__panel--left {
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 8%, transparent 32%);
+        mask-image: linear-gradient(to right, #000 0%, #000 8%, transparent 32%);
+    }
+
+    .intro_particles__panel--right {
+        -webkit-mask-image: linear-gradient(to left, #000 0%, #000 8%, transparent 32%);
+        mask-image: linear-gradient(to left, #000 0%, #000 8%, transparent 32%);
+    }
+}

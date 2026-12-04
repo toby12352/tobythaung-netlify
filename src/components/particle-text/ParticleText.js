@@ -170,6 +170,7 @@ const ParticleText = ({
     const scan = { from: 0, to: 0, top: 0, bottom: 0, duration: 1 };
     const buckets = Array.from({ length: TONES * FADES }, () => []);
     const pointer = { active: false, x: 0, y: 0, smoothX: 0, smoothY: 0 };
+    const touchDrag = { id: null, startX: 0, startY: 0, moved: false };
 
     const family = s =>
       !s.fontFamily || s.fontFamily === 'inherit'
@@ -621,27 +622,41 @@ const ParticleText = ({
       const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
       if (!offCtx) return;
 
-      const content = String(s.text || ' ');
+      const lines = String(s.text || ' ').split(/\n/);
       const maxTextWidth = nextWidth * 0.92;
       offCtx.font = font;
-      let metrics = offCtx.measureText(content);
-      const measuredWidth = Math.max(1, metrics.width);
+
+      const measureLines = () =>
+        lines.map(line => {
+          const metrics = offCtx.measureText(line || ' ');
+          return {
+            text: line,
+            width: Math.max(1, metrics.width),
+            left: Math.ceil(metrics.actualBoundingBoxLeft || 0),
+            right: Math.ceil(metrics.actualBoundingBoxRight || metrics.width),
+            ascent: Math.ceil(metrics.actualBoundingBoxAscent || resolvedSize * 0.78),
+            descent: Math.ceil(metrics.actualBoundingBoxDescent || resolvedSize * 0.22)
+          };
+        });
+
+      let lineMetrics = measureLines();
+      let measuredWidth = Math.max(...lineMetrics.map(line => line.width));
       if (measuredWidth > maxTextWidth) {
         resolvedSize = Math.max(18, resolvedSize * (maxTextWidth / measuredWidth));
         font = `${s.fontWeight} ${resolvedSize}px ${resolvedFamily}`;
         await waitForFonts(font);
         if (currentBuild !== buildId || !alive) return;
         offCtx.font = font;
-        metrics = offCtx.measureText(content);
+        lineMetrics = measureLines();
+        measuredWidth = Math.max(...lineMetrics.map(line => line.width));
       }
 
-      const left = Math.ceil(metrics.actualBoundingBoxLeft || 0);
-      const right = Math.ceil(metrics.actualBoundingBoxRight || metrics.width);
-      const ascent = Math.ceil(metrics.actualBoundingBoxAscent || resolvedSize * 0.78);
-      const descent = Math.ceil(metrics.actualBoundingBoxDescent || resolvedSize * 0.22);
+      const lineGap = lines.length > 1 ? Math.ceil(resolvedSize * 0.18) : 0;
+      const lineHeights = lineMetrics.map(line => Math.max(1, line.ascent + line.descent));
       const padding = Math.max(12, Math.ceil(resolvedSize * 0.08));
-      const textWidth = Math.max(1, left + right);
-      const textHeight = Math.max(1, ascent + descent);
+      const textWidth = Math.max(1, ...lineMetrics.map(line => line.left + line.right));
+      const textHeight =
+        lineHeights.reduce((sum, height) => sum + height, 0) + lineGap * Math.max(0, lines.length - 1);
 
       offscreen.width = textWidth + padding * 2;
       offscreen.height = textHeight + padding * 2;
@@ -650,7 +665,14 @@ const ParticleText = ({
       offCtx.textAlign = 'left';
       offCtx.textBaseline = 'alphabetic';
       offCtx.fillStyle = '#ffffff';
-      offCtx.fillText(content, padding - left, padding + ascent);
+
+      let cursorY = padding;
+      for (const line of lineMetrics) {
+        const lineWidth = Math.max(1, line.left + line.right);
+        const offsetX = padding + (textWidth - lineWidth) / 2 - line.left;
+        offCtx.fillText(line.text || ' ', offsetX, cursorY + line.ascent);
+        cursorY += line.ascent + line.descent + lineGap;
+      }
 
       const imageData = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
       const targets = [];
@@ -763,6 +785,11 @@ const ParticleText = ({
 
     const handlePointerMove = event => {
       locate(event);
+      if (touchDrag.id === event.pointerId) {
+        const dx = event.clientX - touchDrag.startX;
+        const dy = event.clientY - touchDrag.startY;
+        if (!touchDrag.moved && Math.hypot(dx, dy) >= 10) touchDrag.moved = true;
+      }
       if (!pointer.active) {
         pointer.smoothX = pointer.x;
         pointer.smoothY = pointer.y;
@@ -772,6 +799,7 @@ const ParticleText = ({
     };
 
     const handlePointerLeave = () => {
+      if (touchDrag.id !== null) return;
       pointer.active = false;
       wake();
     };
@@ -784,8 +812,52 @@ const ParticleText = ({
     const handlePointerDown = event => {
       const s = settingsRef.current;
       if (!s || s.trigger === 'click' || !s.clickBurst || reducedMotion || releasing) return;
+
+      if (event.pointerType === 'touch') {
+        event.preventDefault();
+        touchDrag.id = event.pointerId;
+        touchDrag.startX = event.clientX;
+        touchDrag.startY = event.clientY;
+        touchDrag.moved = false;
+        try {
+          canvas.setPointerCapture(event.pointerId);
+        } catch {}
+        handlePointerMove(event);
+        return;
+      }
+
       const rect = canvas.getBoundingClientRect();
       burst(event.clientX - rect.left, event.clientY - rect.top);
+    };
+
+    const handlePointerUp = event => {
+      if (touchDrag.id !== event.pointerId) return;
+      const dx = event.clientX - touchDrag.startX;
+      const dy = event.clientY - touchDrag.startY;
+      const wasTap = !touchDrag.moved && Math.hypot(dx, dy) < 10;
+      touchDrag.id = null;
+      touchDrag.moved = false;
+      try {
+        canvas.releasePointerCapture(event.pointerId);
+      } catch {}
+      pointer.active = false;
+      wake();
+
+      const s = settingsRef.current;
+      if (!wasTap || !s || s.trigger === 'click' || !s.clickBurst || reducedMotion || releasing) return;
+      const rect = canvas.getBoundingClientRect();
+      burst(event.clientX - rect.left, event.clientY - rect.top);
+    };
+
+    const handlePointerCancel = event => {
+      if (touchDrag.id !== event.pointerId) return;
+      touchDrag.id = null;
+      touchDrag.moved = false;
+      try {
+        canvas.releasePointerCapture(event.pointerId);
+      } catch {}
+      pointer.active = false;
+      wake();
     };
 
     const handleClick = () => {
@@ -823,6 +895,8 @@ const ParticleText = ({
     canvas.addEventListener('pointermove', handlePointerMove);
     canvas.addEventListener('pointerleave', handlePointerLeave);
     canvas.addEventListener('pointerdown', handlePointerDown);
+    canvas.addEventListener('pointerup', handlePointerUp);
+    canvas.addEventListener('pointercancel', handlePointerCancel);
     canvas.addEventListener('click', handleClick);
     canvas.addEventListener('particle-text-burst', handleExternalBurst);
 
@@ -859,6 +933,8 @@ const ParticleText = ({
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
       canvas.removeEventListener('pointerdown', handlePointerDown);
+      canvas.removeEventListener('pointerup', handlePointerUp);
+      canvas.removeEventListener('pointercancel', handlePointerCancel);
       canvas.removeEventListener('click', handleClick);
       canvas.removeEventListener('particle-text-burst', handleExternalBurst);
       if (raf) cancelAnimationFrame(raf);

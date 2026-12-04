@@ -44,13 +44,17 @@
   inset: 0;
   overflow: hidden;
   border-radius: var(--tc-radius);
+  -webkit-clip-path: inset(0 round var(--tc-radius));
+  clip-path: inset(0 round var(--tc-radius));
+  /* Own layer so clip-path still applies under preserve-3d parent transforms */
+  transform: translateZ(0.01px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   isolation: isolate;
 }
 
 .tilted-card__back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.01px);
 }
 
 .tilted-card__img {

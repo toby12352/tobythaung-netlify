@@ -3,19 +3,31 @@ import ParticleText from "../particle-text/ParticleText";
 import "./style.css";
 
 const GATHER_READY_MS = 1800;
+const DESKTOP_TEXT = "Welcome, I'm Toby";
+const MOBILE_TEXT = "Welcome\nI'm Toby";
+const DESKTOP_FONT = "clamp(2.53rem, 9.2vw, 7.475rem)";
+const MOBILE_FONT = "clamp(3.6rem, 18vw, 6.75rem)";
+const MOBILE_QUERY = "(max-width: 767.98px)";
 
 export const Preloader = () => {
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
   const [ready, setReady] = useState(false);
   const [burstNonce, setBurstNonce] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(MOBILE_QUERY).matches : false
+  );
   const exitingRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const overlayRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const touchGestureRef = useRef(null);
 
   useEffect(() => {
     const motionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia?.(MOBILE_QUERY);
     reducedMotionRef.current = !!motionQuery?.matches;
+    setIsMobile(!!mobileQuery?.matches);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -28,12 +40,17 @@ export const Preloader = () => {
     const handleMotionChange = (event) => {
       reducedMotionRef.current = event.matches;
     };
+    const handleMobileChange = (event) => {
+      setIsMobile(event.matches);
+    };
     motionQuery?.addEventListener?.("change", handleMotionChange);
+    mobileQuery?.addEventListener?.("change", handleMobileChange);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.clearTimeout(readyTimer);
       motionQuery?.removeEventListener?.("change", handleMotionChange);
+      mobileQuery?.removeEventListener?.("change", handleMobileChange);
     };
   }, []);
 
@@ -80,6 +97,16 @@ export const Preloader = () => {
     setVisible(false);
   };
 
+  const handleClick = (event) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    triggerEnter();
+  };
+
   if (!visible) return null;
 
   return (
@@ -90,18 +117,42 @@ export const Preloader = () => {
       aria-modal="true"
       aria-label="Welcome, I'm Toby"
       tabIndex={0}
-      onClick={triggerEnter}
+      onClick={handleClick}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           triggerEnter();
         }
       }}
+      onPointerDown={(event) => {
+        if (event.pointerType !== "touch") return;
+        suppressClickRef.current = false;
+        touchGestureRef.current = {
+          id: event.pointerId,
+          x: event.clientX,
+          y: event.clientY
+        };
+      }}
+      onPointerMove={(event) => {
+        const gesture = touchGestureRef.current;
+        if (!gesture || gesture.id !== event.pointerId) return;
+        const distance = Math.hypot(
+          event.clientX - gesture.x,
+          event.clientY - gesture.y
+        );
+        if (distance >= 10) suppressClickRef.current = true;
+      }}
+      onPointerUp={() => {
+        touchGestureRef.current = null;
+      }}
+      onPointerCancel={() => {
+        touchGestureRef.current = null;
+      }}
       onTransitionEnd={handleTransitionEnd}
     >
       <div className="preloader__stage">
         <ParticleText
-          text="Welcome, I'm Toby"
+          text={isMobile ? MOBILE_TEXT : DESKTOP_TEXT}
           intro="gather"
           trigger="mount"
           clickBurst={ready && !exiting}
@@ -122,7 +173,7 @@ export const Preloader = () => {
           pointerRepel={40}
           repelRadius={120}
           idleDrift={0.45}
-          fontSize="clamp(2.53rem, 9.2vw, 7.475rem)"
+          fontSize={isMobile ? MOBILE_FONT : DESKTOP_FONT}
           fontWeight={700}
           fontFamily="Marcellus, serif"
         />

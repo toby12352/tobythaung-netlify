@@ -8,23 +8,52 @@ import useGoogleAnalytics from "../../hooks/useGoogleAnalytics ";
 import { usePageToc } from "../../hooks/usePageToc";
 import { PageTocDesktop, PageTocMobile } from "../../components/page-toc";
 import { PageBreadcrumb } from "../../components/page-breadcrumb";
+import { WaveLink } from "../../components/wave-link";
 import {
   extendNavTrail,
   navState,
   resolveNavTrail,
 } from "../../utils/navTrail";
+import AccordionGallery from "../../components/accordion-gallery/AccordionGallery";
+import reloopLogo from "../../assets/reloop/Reloop Logo.png";
+import customerHome from "../../assets/reloop/screenshots/customer-home.PNG";
+import customerStore from "../../assets/reloop/screenshots/customer-store.PNG";
+import customerOrders from "../../assets/reloop/screenshots/customer-orders.PNG";
+import customerReceipt from "../../assets/reloop/screenshots/customer-receipt.PNG";
+import partnerHome from "../../assets/reloop/screenshots/partner-home.PNG";
+import partnerNewlisting from "../../assets/reloop/screenshots/partner-newlisting.PNG";
+import partnerListings from "../../assets/reloop/screenshots/partner-listings.PNG";
+import partnerOrders from "../../assets/reloop/screenshots/partner-orders.PNG";
+import partnerStoreEdit from "../../assets/reloop/screenshots/partner-storeEdit.PNG";
 
-import imgBigPicture from "../../assets/reloop/3) Big picture diagram (containers + data flow).png";
-import imgAnalysis from "../../assets/reloop/screenshots/analysis.png";
+const CUSTOMER_SCREENSHOTS = [
+  { image: customerHome, label: "Home", alt: "Home" },
+  { image: customerStore, label: "Store", alt: "Store" },
+  { image: customerOrders, label: "Orders", alt: "Orders" },
+  { image: customerReceipt, label: "Receipt", alt: "Receipt" },
+];
+
+const PARTNER_SCREENSHOTS = [
+  { image: partnerHome, label: "Home", alt: "Home" },
+  { image: partnerNewlisting, label: "New listing", alt: "New listing" },
+  { image: partnerListings, label: "Listings", alt: "Listings" },
+  { image: partnerOrders, label: "Orders", alt: "Orders" },
+  { image: partnerStoreEdit, label: "Store edit", alt: "Store edit" },
+];
+
+const SCREENSHOT_ASPECT = 2622 / 1206;
 
 const TOC_ITEMS = [
-  { id: "reloop-problem", label: "The Problem" },
-  { id: "reloop-role", label: "Our Role" },
-  { id: "reloop-solution", label: "The Solution" },
-  { id: "reloop-system", label: "System at a Glance" },
-  { id: "reloop-impact", label: "The Impact" },
-  { id: "reloop-decisions", label: "Key Technical Decisions" },
-  { id: "reloop-next", label: "What's Next" },
+  { id: "reloop-closing-time", label: "Closing time" },
+  { id: "reloop-three-doors", label: "Three doors" },
+  { id: "reloop-customers", label: "Customers" },
+  { id: "reloop-stores", label: "Stores" },
+  { id: "reloop-store-team", label: "Store team" },
+  { id: "reloop-staff", label: "Reloop staff" },
+  { id: "reloop-personal", label: "Personal" },
+  { id: "reloop-website", label: "Website" },
+  { id: "reloop-new-business", label: "New businesses" },
+  { id: "reloop-join", label: "Join" },
 ];
 
 export const ReLoop = () => {
@@ -33,7 +62,7 @@ export const ReLoop = () => {
   const location = useLocation();
   const trail = resolveNavTrail(location, "my-work");
   const developerState = navState(
-    extendNavTrail(location, { label: "ReLoop", to: "/reloop" }, "my-work")
+    extendNavTrail(location, { label: "Reloop", to: "/reloop" }, "my-work")
   );
 
   return (
@@ -41,16 +70,23 @@ export const ReLoop = () => {
       <Container className="About-header">
         <Helmet>
           <meta charSet="utf-8" />
-          <title> ReLoop | {meta.title} </title>
+          <title> Reloop | {meta.title} </title>
           <meta name="description" content={meta.description} />
         </Helmet>
 
         <Row className="mb-5 mt-3 pt-md-3">
           <Col lg="8">
-            <PageBreadcrumb trail={trail} current="ReLoop" />
-            <h1 className="display-4 mb-4" style={{ fontSize: "3.8rem" }}>
-              ReLoop
-            </h1>
+            <PageBreadcrumb trail={trail} current="Reloop" />
+            <div className="reloop2-title-row">
+              <img
+                className="reloop2-title-logo"
+                src={reloopLogo}
+                alt="Reloop logo"
+              />
+              <h1 className="display-4 mb-4" style={{ fontSize: "3.8rem" }}>
+                Reloop
+              </h1>
+            </div>
             <hr className="t_border my-4 ml-0 text-left" />
           </Col>
         </Row>
@@ -58,9 +94,19 @@ export const ReLoop = () => {
         <Row className="sec_sp">
           <Col lg="12">
             <p className="reloop2-lead">
-              ReLoop is a mobile-first marketplace that connects Vientiane food
-              vendors with customers who want to buy end-of-day surplus at a
-              discount - reducing waste while giving both sides a better deal.
+              The last trays of the day do not have to be the end of the story
+            </p>
+            <p className="reloop2-lead">
+              <b>Save More. Waste Less.</b>
+            </p>
+            <p className="reloop2-lead">
+              Reloop is a surplus marketplace for Vientiane: cafés, bakeries, and
+              shops turn good leftover food into reserved bags people can afford,
+              while stores recover value they would have thrown away. Neighbors
+              browse, reserve, pay in LAK, and pick up in person. Stores list,
+              fulfill, and run a small team from one partner app. Around them sit
+              a public website that tells the story, and a staff console that
+              keeps the marketplace trusted.
             </p>
           </Col>
         </Row>
@@ -72,20 +118,12 @@ export const ReLoop = () => {
               state={developerState}
               className="text_2"
             >
-              <div id="button_p" className="ac_btn btn" style={{ fontSize: "1.5rem" }}>
+              <div
+                id="button_p"
+                className="ac_btn btn"
+                style={{ fontSize: "1.5rem" }}
+              >
                 Architecture
-                <div className="ring one"></div>
-                <div className="ring two"></div>
-                <div className="ring three"></div>
-              </div>
-            </Link>
-            <Link
-              to="/recent-reloop-updates"
-              state={developerState}
-              className="text_2"
-            >
-              <div id="button_p" className="ac_btn btn" style={{ fontSize: "1.5rem" }}>
-                Developer News
                 <div className="ring one"></div>
                 <div className="ring two"></div>
                 <div className="ring three"></div>
@@ -98,415 +136,517 @@ export const ReLoop = () => {
 
         <Row className="page-toc-content-row">
           <Col lg="9">
-            <section id="reloop-problem" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                The Problem
+            <section
+              id="reloop-closing-time"
+              className="sec_sp page-toc-section"
+            >
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Closing time, trays still full
               </h3>
               <p className="reloop2-body">
-                Vientiane&apos;s food-service sector throws away an estimated{" "}
-                <b>29,000–31,000 tonnes of food per year</b>. Bakeries, cafés, and
-                hotel buffets often have predictable surplus at closing time, but
-                there is no simple way to sell it before it is discarded.
+                It is near the end of service. The kitchen did its work. The
+                counters look fine. Then someone looks at what is left: pastries
+                that will not sell tomorrow, prepared food that is still good
+                tonight, grocery that sits one day closer to write-off.
               </p>
               <p className="reloop2-body">
-                Customers want discounted food. Vendors want to recover some
-                revenue instead of paying disposal costs. Neither side has a
-                trusted, low-friction channel to meet.
+                In many cities that surplus becomes waste, or a last-minute
+                scramble on social media. Reloop exists so a food business can
+                turn that moment into a simple, trusted loop: list a bag, set a
+                pickup window, and meet a customer who already wants a better
+                deal nearby.
               </p>
               <p className="reloop2-body">
-                The business case is clear: OpenStreetMap data shows{" "}
-                <b>817 restaurants and 313 cafés</b> in Vientiane - a planning
-                universe of <b>1,100–1,500+ merchants</b>. At even conservative
-                waste levels (2–4 kg per outlet per day), the city could support{" "}
-                <b>4,500–9,000 rescue bags daily</b>. Laos also has{" "}
-                <b>4.97 million internet users</b>, so a mobile-first product can
-                reach buyers where they already are.
-              </p>
-              <p className="reloop2-body">
-                The product challenge is different. Our team could not afford a
-                fragile stack, a separate vendor app, or payment logic that breaks
-                under real money. The system must be secure, cheap to run, and
-                fast to iterate - starting with a <b>pickup-first</b> model that
-                keeps logistics simple until marketplace density grows.
+                That loop is the product. Everything else — two phone apps, a
+                bilingual website, store roles, and Reloop’s own operator desk —
+                exists to make that loop feel personal, fair, and easy to run.
               </p>
             </section>
 
-            <section id="reloop-role" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                Our Role
+            <section
+              id="reloop-three-doors"
+              className="sec_sp page-toc-section"
+            >
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                One platform, three doors
               </h3>
               <p className="reloop2-body">
-                Our ReLoop team designed and built the full v1 product architecture
-                end to end:
+                Reloop is one marketplace with clear doors for each person in
+                the room.
               </p>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Mobile app</b> - one Expo binary with separate customer and
-                  vendor experiences (<code>apps/mobile</code>)
-                </li>
-                <li>
-                  <b>Backend</b> - Supabase Postgres with Row Level Security, Auth,
-                  Storage, and Edge Functions
-                </li>
-                <li>
-                  <b>Shared domain layer</b> - types, validation rules, and i18n in{" "}
-                  <code>packages/shared</code>
-                </li>
-                <li>
-                  <b>Database schema</b> - SQL migrations, RLS policies, and safe
-                  evolution workflows in <code>supabase/migrations</code>
-                </li>
-                <li>
-                  <b>Documentation</b> - schema reference, architecture rules, and
-                  data-flow docs that keep future changes safe
-                </li>
-              </ul>
-              <p className="reloop2-body">
-                We did not just sketch diagrams. We shipped working flows: vendor
-                listing create/edit, photo upload, validation, dashboard
-                aggregation, and the data model that supports orders and payments.
-              </p>
-            </section>
-
-            <section id="reloop-solution" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                The Solution
-              </h3>
-
-              <h4 className="reloop2-h4">Start small, prove density in one city</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> Launching every restaurant type at once would
-                  burn time and logistics cost before density exists.
-                </li>
-                <li>
-                  <b>Action:</b> We scoped the launch around predictable surplus -
-                  bakeries, cafés, and buffets - with a pickup-first model until
-                  merchants and buyers share the same area.
-                </li>
-                <li>
-                  <b>Result:</b> A clear 90-day target of{" "}
-                  <b>100 active merchants</b>, measured by bags per merchant per
-                  day, sell-through, repeat purchases, and refund rate - not
-                  vanity downloads.
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">One app, two experiences</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> Separate customer and vendor apps double deploy
-                  cost and drift apart.
-                </li>
-                <li>
-                  <b>Action:</b> We built a single Expo app with route groups for
-                  auth, customers, and vendors.{" "}
-                  <b>Stack:</b> Expo Router, React Query, TypeScript, Supabase
-                  (Postgres + RLS + Auth + Storage + Edge Functions), PhaJay for
-                  LAK payments.
-                </li>
-                <li>
-                  <b>Result:</b> One codebase, one deploy, and half the maintenance
-                  of two apps - vendors get listings and a dashboard; customers get
-                  browse and reserve.
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">Make listing creation reliable</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> Vendors need to publish a surplus bag in minutes
-                  without orphaned rows when a photo upload fails.
-                </li>
-                <li>
-                  <b>Action:</b> Screens orchestrate (
-                  <code>create-listing.tsx</code>,{" "}
-                  <code>edit-listing/[id].tsx</code>); domain rules live in{" "}
-                  <code>listing-field-validation.ts</code>;{" "}
-                  <code>listing.ts</code> inserts, uploads, links{" "}
-                  <code>listing_images</code>, and rolls back on failure. We also
-                  lock commercial fields when open orders exist.
-                </li>
-                <li>
-                  <b>Result:</b> Validation catches bad pickup windows, price
-                  relationships, and categories before the database - create
-                  requires a photo; edit can keep the existing cover.
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">Align the database with the app</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> App and database disagree when category or photo
-                  rules live in different places.
-                </li>
-                <li>
-                  <b>Action:</b> We used a constrained string column on{" "}
-                  <code>listings</code> (shared TypeScript types + Postgres CHECK),
-                  safe migrations (backfill → default → NOT NULL → constraint), and
-                  Storage paths like{" "}
-                  <code>{"{partner_id}/{listing_id}/cover.jpg"}</code> linked via{" "}
-                  <code>listing_images</code>.
-                </li>
-                <li>
-                  <b>Result:</b> The app and database never disagree on category,
-                  and photos stay tied to the listing - not parked on the partner
-                  row.
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">Secure by default</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> Real money moves through PhaJay; a client-side
-                  “paid” flag is not trustworthy.
-                </li>
-                <li>
-                  <b>Action:</b> Every table uses Row Level Security. Customers see
-                  only active listings from approved partners; vendors reach their
-                  store through <code>partner_members</code>. Payment confirmation
-                  runs through Edge Functions and webhooks.
-                </li>
-                <li>
-                  <b>Result:</b> The mobile app never marks an order as paid on its
-                  own. We trust the webhook, not the redirect URL.
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">Document as we build</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>Problem:</b> Schema changes without shared docs become
-                  expensive six months later.
-                </li>
-                <li>
-                  <b>Action:</b> We wrote schema docs, architecture rules, and
-                  migration checklists alongside the code - updating the migration,
-                  shared types, and docs in the same pass.
-                </li>
-                <li>
-                  <b>Result:</b> The project stays maintainable as the team
-                  iterates.
-                </li>
-              </ul>
-            </section>
-
-            <section id="reloop-system" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                System at a Glance
-              </h3>
-              <p className="reloop2-body">
-                How the mobile app connects to Supabase and external services.
-              </p>
-              <img
-                className="reloop2-img"
-                src={imgBigPicture}
-                alt="ReLoop system context: mobile app, Supabase, and external services"
-              />
-            </section>
-
-            <section id="reloop-impact" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                The Impact
-              </h3>
-              <p className="reloop2-impact-note">
-                These numbers are validated market research for the Vientiane
-                launch - not live product metrics yet. They define what success
-                looks like once the marketplace reaches density.
-              </p>
-              <img
-                className="reloop2-img"
-                src={imgAnalysis}
-                alt="ReLoop market analysis and Vientiane launch model"
-              />
-
-              <h4 className="reloop2-h4">Market opportunity (validated, not yet live)</h4>
               <div className="reloop2-table-wrap">
                 <table className="reloop2-table">
                   <thead>
                     <tr>
-                      <th>Metric</th>
-                      <th>Value</th>
+                      <th>Door</th>
+                      <th>Who it is for</th>
+                      <th>What it does</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Mapped restaurants (Vientiane)</td>
-                      <td>817</td>
-                    </tr>
-                    <tr>
-                      <td>Mapped cafés (Vientiane)</td>
-                      <td>313</td>
-                    </tr>
-                    <tr>
-                      <td>Planning merchant universe</td>
-                      <td>1,100–1,500+</td>
-                    </tr>
-                    <tr>
-                      <td>Annual food-service waste (proxy)</td>
-                      <td>29,000–31,000 tonnes</td>
-                    </tr>
-                    <tr>
-                      <td>Internet users (Laos)</td>
-                      <td>4.97 million</td>
-                    </tr>
-                    <tr>
-                      <td>90-day merchant target</td>
-                      <td>100 active merchants</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4 className="reloop2-h4">
-                Rescueable inventory potential (city-wide, daily)
-              </h4>
-              <div className="reloop2-table-wrap">
-                <table className="reloop2-table">
-                  <thead>
-                    <tr>
-                      <th>Scenario</th>
-                      <th>Per outlet</th>
-                      <th>City total</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Conservative</td>
-                      <td>4–8 bags</td>
-                      <td>4,500–9,000 bags</td>
-                    </tr>
-                    <tr>
-                      <td>Base case</td>
-                      <td>10–16 bags</td>
-                      <td>11,000–18,000 bags</td>
-                    </tr>
-                    <tr>
-                      <td>Aggressive</td>
-                      <td>20–30 bags</td>
-                      <td>22,000–34,000 bags</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h4 className="reloop2-h4">What the build delivers today</h4>
-              <ul className="reloop2-list">
-                <li>
-                  <b>End-to-end vendor listing flow</b> - create, edit, photo
-                  upload, validation, and dashboard rendering
-                </li>
-                <li>
-                  <b>Schema ready for orders and payments</b> - listings, orders,
-                  payment events, and RLS policies documented and migrated
-                </li>
-                <li>
-                  <b>Safe change process</b> - migrations with backfill, shared
-                  type sync, and written standards for future schema work
-                </li>
-                <li>
-                  <b>Pickup-first architecture</b> - no delivery complexity baked
-                  in; we can add it after density proves out
-                </li>
-              </ul>
-
-              <h4 className="reloop2-h4">What we are tracking next</h4>
-              <p className="reloop2-body">
-                Once merchants go live, we will measure the metrics that matter for
-                investor and product proof:
-              </p>
-              <ul className="reloop2-list">
-                <li>Active merchants and bags listed per merchant per day</li>
-                <li>Sell-through rate (listed vs. sold)</li>
-                <li>Repeat purchase rate</li>
-                <li>Refund and cancellation rate</li>
-              </ul>
-              <p className="reloop2-body">
-                The technical foundation is built to support those numbers. The
-                next phase is density - getting the first 100 merchants listing
-                daily surplus and proving the base-case rescue volume is reachable.
-              </p>
-            </section>
-
-            <section id="reloop-decisions" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                Key Technical Decisions
-              </h3>
-              <div className="reloop2-table-wrap">
-                <table className="reloop2-table">
-                  <thead>
-                    <tr>
-                      <th>Decision</th>
-                      <th>Why</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Supabase over self-hosted backend</td>
                       <td>
-                        Faster to ship, RLS built in, no server ops for a lean team
+                        <b>Reloop</b>
+                      </td>
+                      <td>Customers</td>
+                      <td>
+                        Discover surplus nearby, reserve a bag, pay, and collect
+                        it at the store
                       </td>
                     </tr>
                     <tr>
-                      <td>One mobile app, two portals</td>
-                      <td>Half the deploy cost; shared auth and shared types</td>
-                    </tr>
-                    <tr>
-                      <td>Centralized validation module</td>
                       <td>
-                        One source of truth for create/edit rules; UI stays thin
+                        <b>Reloop Partner</b>
+                      </td>
+                      <td>Owners and store teams</td>
+                      <td>
+                        List surplus, manage orders, and hand bags over at the
+                        counter
                       </td>
                     </tr>
                     <tr>
-                      <td>Category as constrained string</td>
                       <td>
-                        Simple for v1; avoids extra joins until categories need
-                        metadata
+                        <b>Public website</b>
+                      </td>
+                      <td>Neighbors and partners discovering the brand</td>
+                      <td>
+                        Story, how it works, impact, partner invitation,
+                        contact, and legal pages — in English and Lao
                       </td>
                     </tr>
                     <tr>
-                      <td>Pickup-first, no delivery v1</td>
                       <td>
-                        Controls cost until marketplace density justifies logistics
+                        <b>Staff console</b>
                       </td>
-                    </tr>
-                    <tr>
-                      <td>Webhook-only payment confirmation</td>
+                      <td>Reloop operators</td>
                       <td>
-                        Prevents fake &quot;paid&quot; states from client-side
-                        redirects
+                        Keep the marketplace healthy from a private operations
+                        desk, separate from the marketing site and phone apps
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+              <p className="reloop2-body">
+                The same person may shop on Reloop and also belong to a store on
+                Reloop Partner. A login alone does not open a store’s records.
+                Membership in that store does. Shoppers see approved stores and
+                live bags. Store teams see only the stores they belong to.
+                Reloop staff see the marketplace through roles that the phone
+                apps cannot grant.
+              </p>
             </section>
 
-            <section id="reloop-next" className="sec_sp page-toc-section">
-              <h3 className="color_sec py-4 reloop2-h3" style={{ fontSize: "2rem" }}>
-                What&apos;s Next
+            <section id="reloop-customers" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Built for the people who reserve a bag
               </h3>
-              <ul className="reloop2-list">
-                <li>
-                  Commit remaining recurrence and banner DB safeguards – CHECK
-                  constraints, <code>deactivate_expired_listings</code>, banner
-                  grants, and Storage RLS for <code>logo.jpg</code> /{" "}
-                  <code>banner.jpg</code>
-                </li>
-                <li>
-                  Onboard first merchant cohort and measure sell-through against
-                  the base-case projections
-                </li>
-                <li>
-                  Add inventory reservation via a Postgres RPC to prevent
-                  overselling the last bag
-                </li>
-                <li>
-                  Expand from cover photo to multi-photo listings using the
-                  existing <code>listing_images</code> schema
-                </li>
-              </ul>
-              <p className="reloop2-tagline">ReLoop – Save More. Waste Less.</p>
+              <p className="reloop2-body">
+                For customers, Reloop is a short path from “I want something good
+                for less” to “I am picking it up tonight.”
+              </p>
+              <div className="reloop2-accordion-gallery">
+                <AccordionGallery
+                  items={CUSTOMER_SCREENSHOTS}
+                  defaultIndex={1}
+                  aspectRatio={SCREENSHOT_ASPECT}
+                />
+              </div>
+              <p className="reloop2-body">
+                They browse nearby surplus and open a listing to see the price,
+                the discount story, and the pickup window. They reserve, pay in
+                LAK the way people already pay — through a bank-app flow that
+                fits Laos — and receive a QR code that belongs to their
+                order. Favorites keep the bags and stores they care about close.
+                Order status walks with them from payment through ready for
+                pickup to collected.
+              </p>
+              <p className="reloop2-body">
+                English and Lao are both first-class. The product speaks the
+                language someone prefers, on screens written for that choice, so
+                the marketplace feels local rather than translated as an
+                afterthought.
+              </p>
+              <p className="reloop2-body">
+                The result is personal: a bag near their neighborhood, a window
+                that fits their evening, a code that proves the order is theirs,
+                and a reminder when it is time to collect.
+              </p>
+            </section>
+
+            <section id="reloop-stores" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Built for the kitchens and counters that create the surplus
+              </h3>
+              <p className="reloop2-body">
+                For cafés, bakeries, groceries, and other food businesses, Reloop
+                Partner is the store’s side of the same loop.
+              </p>
+              <div className="reloop2-accordion-gallery">
+                <AccordionGallery
+                  items={PARTNER_SCREENSHOTS}
+                  defaultIndex={2}
+                  aspectRatio={SCREENSHOT_ASPECT}
+                />
+              </div>
+              <p className="reloop2-body">
+                A store presents itself with a name, address, photos, and a
+                pickup pin people can find. The team lists end-of-day bags and
+                grocery surplus, sets quantity, price in LAK, and a clear pickup
+                window, then watches who is coming. When a customer arrives, the
+                counter confirms the order and hands the bag over.
+              </p>
+              <p className="reloop2-body">
+                The counter stays simple on purpose: who reserved, when they
+                should arrive, and that this order is theirs to release. That is
+                how surplus becomes revenue instead of write-off — without
+                turning closing time into another full delivery operation.
+              </p>
+              <p className="reloop2-body">
+                Merchants who want to join meet a marketplace designed around
+                local pickup, local payments, and bilingual trust. They are not
+                asked to become a logistics company. They are asked to list what
+                is left and welcome the people who reserved it.
+              </p>
+            </section>
+
+            <section id="reloop-store-team" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                How a store manages its people
+              </h3>
+              <p className="reloop2-body">
+                A food business rarely runs on one login forever. Reloop treats
+                the store as a team with roles.
+              </p>
+              <div className="reloop2-table-wrap">
+                <table className="reloop2-table">
+                  <thead>
+                    <tr>
+                      <th>Role</th>
+                      <th>What they can do</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>Owner</b>
+                      </td>
+                      <td>
+                        Creates the store and holds the full keys; invites
+                        managers and staff; keeps sensitive bank payout details
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Manager</b>
+                      </td>
+                      <td>Helps run listings and orders for the store</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Staff</b>
+                      </td>
+                      <td>
+                        Focuses on fulfillment and handover at the counter
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="reloop2-body">
+                Membership is the gate. Signing into Reloop Partner is not
+                enough; a person only sees a store’s listings and orders when
+                they are a member of that store. A new store is approved before
+                it appears to shoppers, so trust on the customer side starts with
+                a real partner, not an anonymous listing.
+              </p>
+              <p className="reloop2-body">
+                That model lets a founder keep control, a manager keep the day
+                moving, and a front-of-house person fulfill without needing the
+                whole business account. The store stays one place in the
+                marketplace, with several people who each see what their role
+                requires.
+              </p>
+            </section>
+
+            <section id="reloop-staff" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                How Reloop manages its own staff
+              </h3>
+              <p className="reloop2-body">
+                Running a two-sided marketplace also means Reloop has an
+                internal desk: people who watch orders, support partners, and
+                keep the room fair.
+              </p>
+              <p className="reloop2-body">
+                That work lives in a dedicated <b>staff console</b> — a private
+                web desk, not a page on the marketing site and not a third phone
+                app. Operators sign in with a username on that host. Access comes
+                from Reloop’s staff allowlist and roles. A shopping account on
+                the phone apps does not open this desk.
+              </p>
+              <div className="reloop2-table-wrap">
+                <table className="reloop2-table">
+                  <thead>
+                    <tr>
+                      <th>Who</th>
+                      <th>What they see</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>Shopper</b>
+                      </td>
+                      <td>Approved stores and live bags in the customer app</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Store member</b>
+                      </td>
+                      <td>
+                        Only the stores they belong to, through Reloop Partner
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Reloop staff</b>
+                      </td>
+                      <td>
+                        Marketplace operations through the staff console,
+                        limited to the portals their custom role grants
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Superadmin</b>
+                      </td>
+                      <td>
+                        The whole console — the protected role that can open
+                        every portal
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="reloop2-body">
+                Around the superadmin role, <b>custom roles</b> receive only the
+                portals they need. Each portal can be granted as view, create,
+                update, or delete. Authorization is enforced in the system
+                itself; a button on the screen is not the permission.
+              </p>
+              <div className="reloop2-table-wrap">
+                <table className="reloop2-table">
+                  <thead>
+                    <tr>
+                      <th>Portal</th>
+                      <th>Grant levels</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <b>Dashboard</b>
+                      </td>
+                      <td>View, create, update, delete</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Orders</b>
+                      </td>
+                      <td>View, create, update, delete</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Customers</b>
+                      </td>
+                      <td>View, create, update, delete</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Vendors</b>
+                      </td>
+                      <td>View, create, update, delete</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>Payroll</b>
+                      </td>
+                      <td>View, create, update, delete</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="reloop2-body">
+                Sessions stay private to the console. Administrative actions are
+                recorded. The desk is built so founders can give a teammate a
+                focused job — reading the order report, working Orders,
+                supporting vendors — without handing them every key in the
+                building.
+              </p>
+              <p className="reloop2-body">
+                That is Reloop’s user-management story at the platform layer:
+                clear roles, least privilege, and a separation between “I shop,”
+                “I work at a store,” and “I operate Reloop.”
+              </p>
+            </section>
+
+            <section id="reloop-personal" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Personal, on purpose
+              </h3>
+              <p className="reloop2-body">
+                Surplus marketplaces fail when they feel generic. Reloop is
+                designed to feel like it knows where you are and what you need
+                tonight.
+              </p>
+              <p className="reloop2-body">
+                A person meets the product in <b>Lao or English</b>. Discovery is
+                rooted in <b>Vientiane</b> — nearby stores, readable addresses, a
+                pickup pin that belongs to a real counter. Saved bags and stores
+                make return visits faster. Push messages follow <b>their</b>{" "}
+                order: paid, ready for pickup, collected.
+              </p>
+              <p className="reloop2-body">
+                A store meets the product as <b>itself</b>: its name, its story,
+                its logo and banner, its hours of pickup, its own team. The
+                marketplace does not flatten every partner into the same card. It
+                presents the place people will walk into.
+              </p>
+              <p className="reloop2-body">
+                Impact is personal too. Money stays in a household that paid less
+                for something good. Food stays out of the bin. The brand line is
+                not decoration — <b>Save More. Waste Less.</b> is the daily
+                outcome of a reserved bag that gets picked up.
+              </p>
+            </section>
+
+            <section id="reloop-website" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                The marketing website: the story before the download
+              </h3>
+              <p className="reloop2-body">
+                Before someone opens an app, they meet Reloop on the public
+                website.
+              </p>
+              <p className="reloop2-body">
+                The site is the brand’s front door: home, our story, how it
+                works, impact, for businesses, contact, and legal pages —
+                available in English and Lao. It explains the mission, shows how
+                the loop works, invites stores to partner, and gives neighbors a
+                clear path to the apps. Legal pages sit in the open so trust is
+                readable, not buried.
+              </p>
+              <p className="reloop2-body">
+                Checkout and store operations stay in the phone apps. The
+                website’s job is invitation and clarity: what Reloop is, who it
+                is for, and how to join. For a conference room full of founders
+                and merchants, that public story is the handshake; the apps are
+                the handshake that continues after they leave.
+              </p>
+            </section>
+
+            <section
+              id="reloop-new-business"
+              className="sec_sp page-toc-section"
+            >
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Why this helps a new food business
+              </h3>
+              <p className="reloop2-body">
+                If you are opening a café, bakery, cloud kitchen, or grocery
+                concept, Reloop is a practical second channel for the food that
+                did not sell the first time.
+              </p>
+              <p className="reloop2-body">
+                You recover revenue from surplus that would have been a loss. You
+                waste less, which matters for cost and for the story you tell
+                your city. You reach people who already want a nearby deal,
+                without building a delivery fleet. You run the counter with a
+                small team — owner, manager, staff — each with a role that fits
+                the floor. You sit inside a bilingual product built for Laos:
+                LAK, local payment habits, Lao and English, and pickup that
+                matches how people already move through Vientiane.
+              </p>
+              <p className="reloop2-body">
+                Customers get a trusted way to save. Merchants get a trusted way
+                to clear the last trays. Reloop’s own staff keep the marketplace
+                honest through a role-based console. The website carries the
+                invitation. The apps carry the work.
+              </p>
+            </section>
+
+            <section id="reloop-join" className="sec_sp page-toc-section">
+              <h3
+                className="color_sec py-4 reloop2-h3"
+                style={{ fontSize: "2rem" }}
+              >
+                Come join the loop
+              </h3>
+              <div className="reloop2-closing">
+                <p>
+                  If you run a food business, Reloop is where your surplus finds
+                  a second chance with a customer who wants it tonight.
+                </p>
+                <p>
+                  If you are a neighbor looking for better value, Reloop is where
+                  a reserved bag waits at a store near you.
+                </p>
+                <p>
+                  If you are building something new in this room — a concept, a
+                  brand, a first location — Reloop is a platform shaped for that
+                  reality: local, bilingual, role-aware, and built so good food
+                  keeps moving.
+                </p>
+                <p>
+                  <b>Start here:</b>{" "}
+                  <WaveLink
+                    href="https://reloop.lbylimited.com"
+                    className="wave-link--inline"
+                  >
+                    https://reloop.lbylimited.com
+                  </WaveLink>
+                </p>
+                <p>
+                  <b>Talk to us:</b>{" "}
+                  <WaveLink
+                    href="mailto:admin@lbylimited.com"
+                    className="wave-link--inline"
+                  >
+                    admin@lbylimited.com
+                  </WaveLink>
+                </p>
+              </div>
+              <p className="reloop2-tagline">
+                Reloop — Save More. Waste Less.
+              </p>
             </section>
           </Col>
 

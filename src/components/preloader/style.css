@@ -27,6 +27,7 @@
 .preloader__stage .particle-text {
   min-height: 100%;
   cursor: pointer;
+  touch-action: none;
 }
 
 .preloader__hint {

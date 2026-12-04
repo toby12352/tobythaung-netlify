@@ -1,3 +1,19 @@
+.reloop2-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.reloop2-title-logo {
+  width: clamp(3.25rem, 8vw, 4.5rem);
+  height: clamp(3.25rem, 8vw, 4.5rem);
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
 .reloop2-lead {
   font-size: 1.5rem;
   color: var(--text-color);
@@ -55,6 +71,11 @@
   color: var(--text-color);
   font-size: 1.5rem;
   padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.reloop2-list li {
+  margin-bottom: 0.35rem;
 }
 
 .reloop2-img {
@@ -62,6 +83,10 @@
   border: 1px solid var(--secondary-color);
   border-radius: var(--media-radius);
   margin: 18px 0;
+}
+
+.reloop2-accordion-gallery {
+  margin: 1.25rem 0 1.5rem;
 }
 
 .reloop2-impact-note {
@@ -75,13 +100,16 @@
 .reloop2-table-wrap {
   width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   border-radius: var(--media-radius);
+  border: 1px solid var(--secondary-color);
   margin: 12px 0 20px;
 }
 
 .reloop2-table {
   width: 100%;
   border-collapse: collapse;
+  border-style: hidden;
   color: var(--text-color);
   font-size: 1.25rem;
 }
@@ -96,6 +124,22 @@
 
 .reloop2-table th {
   font-weight: 600;
+}
+
+.reloop2-closing {
+  border-left: 4px solid var(--secondary-color);
+  padding: 0.35rem 0 0.35rem 1.15rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.reloop2-closing p {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.reloop2-closing p:last-child {
+  margin-bottom: 0;
 }
 
 .reloop2-tagline {

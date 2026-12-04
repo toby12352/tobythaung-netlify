@@ -113,24 +113,6 @@
   margin: 18px 0;
 }
 
-.mudita-img-pair {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
-  margin: 12px 0 18px;
-}
-
-.mudita-img-pair .mudita-img {
-  margin: 0;
-}
-
-@media (min-width: 768px) {
-  .mudita-img-pair {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-}
-
 .mudita-kbd {
   display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

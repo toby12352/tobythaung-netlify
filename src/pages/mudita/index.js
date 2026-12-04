@@ -280,18 +280,6 @@ export const Mudita = () => {
               </h3>
 
               <h4 className="mudita-h4">A chart is the patient</h4>
-              <div className="mudita-img-pair">
-                <img
-                  className="mudita-img"
-                  src={imgPatientCharts}
-                  alt="Patient Charts list with chart numbers and search"
-                />
-                <img
-                  className="mudita-img"
-                  src={imgPatientHistory}
-                  alt="Patient chart history across visits and desks"
-                />
-              </div>
               <p className="mudita-body">
                 In Mudita, a <b>patient chart</b> is the record. A name typed
                 freely on a bill is not a chart. When staff open a chart, they
@@ -299,6 +287,11 @@ export const Mudita = () => {
                 ward, together with notes and whether an inpatient stay is still
                 open or settled.
               </p>
+              <img
+                className="mudita-img"
+                src={imgPatientCharts}
+                alt="Patient Charts list with chart numbers and search"
+              />
               <p className="mudita-body">
                 That matters for the patient journey. The same person can move
                 from outpatient to pharmacy to theatre without becoming three
@@ -307,6 +300,11 @@ export const Mudita = () => {
                 link only. Totals, stock, and cash do not get rewritten by
                 guesswork.
               </p>
+              <img
+                className="mudita-img"
+                src={imgPatientHistory}
+                alt="Patient chart history across visits and desks"
+              />
 
               <h4 className="mudita-h4">Inpatient stays that close cleanly</h4>
               <p className="mudita-body">

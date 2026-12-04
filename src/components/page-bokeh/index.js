@@ -7,9 +7,21 @@ const BOKEH_COLORS = ["#ffd9a8", "#ff9e7a", "#ffffff"];
 
 const isHomePath = (pathname) => pathname === "/" || pathname === "";
 
+const NO_BOKEH_PATHS = new Set([
+  "/mudita",
+  "/reloop",
+  "/enb",
+  "/reloop-architecture",
+  "/recent-reloop-updates",
+  "/enb-developer-page",
+  "/resume",
+  "/about",
+  "/work-timeline",
+]);
+
 export const PageBokeh = () => {
   const { pathname } = useLocation();
-  const show = !isHomePath(pathname);
+  const show = !isHomePath(pathname) && !NO_BOKEH_PATHS.has(pathname);
 
   const [isLight, setIsLight] = useState(() => {
     try {
